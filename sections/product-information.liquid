@@ -330,6 +330,47 @@
     }
   }
 
+  /* PDP Buy Box overrides */
+
+  /* Accordion heading: uppercase + tracked */
+  .product-details .accordion .details__header {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: var(--font-size--3xs, 0.75rem);
+    font-family: var(--font-body--family);
+    font-weight: 700;
+  }
+
+  /* Accordion row borders: all sides per row, collapse doubles */
+  .product-details .accordion--dividers accordion-custom .details {
+    border: 1px solid var(--color-border);
+  }
+
+  .product-details .accordion--dividers accordion-custom:not(:first-child) .details {
+    border-block-start: none;
+  }
+
+  /* Buy button pill shape */
+  .product-details .buy-buttons-block .button {
+    border-radius: 24px;
+  }
+
+  /* Price sale color override */
+  .product-details .product-price .price--sale {
+    color: #AF5312;
+  }
+
+  .product-details .product-price .price--compare {
+    color: #767676;
+  }
+
+  /* Badge text block refinement */
+  .product-details .text-block--background {
+    border-radius: 4px;
+    padding: 3px 8px;
+    display: inline-flex;
+  }
+
   /* Small mobile - hide text content and compare price */
   @media screen and (max-width: 389px) {
     .sticky-add-to-cart__bar {

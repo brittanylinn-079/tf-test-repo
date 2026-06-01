@@ -1,0 +1,134 @@
+{% liquid
+  assign block_settings = block.settings
+  assign variant = closest.product.selected_or_first_available_variant
+  assign inventory_quantity = variant.inventory_quantity
+  assign inventory_tracked = variant.inventory_management
+  assign threshold = block_settings.threshold
+  assign show_count = block_settings.show_count
+%}
+
+{% if inventory_tracked != blank and inventory_quantity > 0 and inventory_quantity <= threshold %}
+  <div
+    class="pdp-urgency spacing-style"
+    style="{% render 'spacing-style', settings: block_settings %}"
+    {{ block.shopify_attributes }}
+  >
+    <span class="pdp-urgency__icon svg-wrapper">
+      {{ 'fire.svg' | inline_asset_content }}
+    </span>
+    <span class="pdp-urgency__text">
+      {{ block_settings.urgency_text }}{% if show_count %}, only {{ inventory_quantity }} left in stock{% endif %}
+    </span>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .pdp-urgency {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    color: #AF5312;
+  }
+
+  .pdp-urgency__icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pdp-urgency__icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pdp-urgency__text {
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    line-height: 1.333;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PDP Urgency",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "Stock threshold",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 10,
+      "info": "Show urgency when stock is at or below this number"
+    },
+    {
+      "type": "text",
+      "id": "urgency_text",
+      "label": "Urgency text",
+      "default": "This item is selling fast"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show stock count",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "Left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "Right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP Urgency",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}

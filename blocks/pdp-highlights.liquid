@@ -1,0 +1,229 @@
+{% liquid
+  assign block_settings = block.settings
+%}
+
+<div
+  class="pdp-highlights spacing-style"
+  style="{% render 'spacing-style', settings: block_settings %}"
+  {{ block.shopify_attributes }}
+>
+  {% if block_settings.feature_1_text != blank %}
+    <div class="pdp-highlights__feature">
+      <span class="pdp-highlights__icon svg-wrapper">
+        {{ 'check-3.svg' | inline_asset_content }}
+      </span>
+      <span class="pdp-highlights__text">{{ block_settings.feature_1_text }}</span>
+    </div>
+  {% endif %}
+
+  {% if block_settings.feature_2_text != blank %}
+    <div class="pdp-highlights__feature">
+      <span class="pdp-highlights__icon svg-wrapper">
+        {{ 'check-3.svg' | inline_asset_content }}
+      </span>
+      <span class="pdp-highlights__text">{{ block_settings.feature_2_text }}</span>
+    </div>
+  {% endif %}
+
+  {% if block_settings.feature_3_text != blank %}
+    <div class="pdp-highlights__feature">
+      <span class="pdp-highlights__icon svg-wrapper">
+        {{ 'check-3.svg' | inline_asset_content }}
+      </span>
+      <span class="pdp-highlights__text">{{ block_settings.feature_3_text }}</span>
+    </div>
+  {% endif %}
+
+  {% if block_settings.sustainability_image != blank or block_settings.sustainability_text != blank %}
+    <div class="pdp-highlights__sustainability">
+      {% if block_settings.sustainability_image != blank %}
+        <div class="pdp-highlights__sustainability-image">
+          {{
+            block_settings.sustainability_image
+            | image_url: width: 112
+            | image_tag:
+              loading: 'lazy',
+              widths: '56,112',
+              sizes: '56px',
+              alt: block_settings.sustainability_image.alt
+          }}
+        </div>
+      {% endif %}
+      {% if block_settings.sustainability_text != blank %}
+        <div class="pdp-highlights__sustainability-text">
+          {{ block_settings.sustainability_text }}
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .pdp-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pdp-highlights__feature {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pdp-highlights__icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-foreground);
+  }
+
+  .pdp-highlights__icon svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pdp-highlights__text {
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-foreground);
+  }
+
+  .pdp-highlights__sustainability {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    padding-inline: 8px;
+  }
+
+  .pdp-highlights__sustainability-image {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+  }
+
+  .pdp-highlights__sustainability-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .pdp-highlights__sustainability-text {
+    font-family: var(--font-heading--family);
+    font-style: var(--font-heading--style);
+    font-size: 1.125rem;
+    line-height: 1.556;
+    color: var(--color-foreground);
+  }
+
+  .pdp-highlights__sustainability-text p {
+    margin: 0;
+  }
+
+  .pdp-highlights__sustainability-text a {
+    color: var(--color-foreground);
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PDP Highlights",
+  "tag": null,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Features"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Feature 1",
+      "default": "Designed for Comfort & Fit"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Feature 2",
+      "default": "Anti-Chafe Liner"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_text",
+      "label": "Feature 3",
+      "default": "Sustainably Made"
+    },
+    {
+      "type": "header",
+      "content": "Sustainability"
+    },
+    {
+      "type": "image_picker",
+      "id": "sustainability_image",
+      "label": "Image"
+    },
+    {
+      "type": "richtext",
+      "id": "sustainability_text",
+      "label": "Text",
+      "default": "<p>Made with 12 recycled plastic bottles. <a href=\"#\">Learn more</a></p>"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-start",
+      "label": "Left",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding-inline-end",
+      "label": "Right",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDP Highlights",
+      "category": "Product"
+    }
+  ]
+}
+{% endschema %}
