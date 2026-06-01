@@ -862,7 +862,8 @@
             "selected_variant_hover_border_color": "#1a1a1a"
           }
         }
-      }
+      },
+      "button_border_radius_primary": 24
     }
   }
 }
