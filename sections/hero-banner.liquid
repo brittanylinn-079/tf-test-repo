@@ -6,6 +6,17 @@
 
   assign widths = '750, 1100, 1500, 1780, 2000, 3000'
   assign sizes = '100vw'
+
+  case section.settings.content_position
+    when 'top'
+      assign content_position_value = 'flex-start'
+    when 'center'
+      assign content_position_value = 'center'
+    when 'bottom'
+      assign content_position_value = 'flex-end'
+    else
+      assign content_position_value = 'flex-end'
+  endcase
 %}
 
 <div
@@ -14,6 +25,7 @@
   style="
     --hero-banner-min-height: {{ section.settings.section_height }};
     --hero-banner-content-alignment: {{ section.settings.content_alignment }};
+    --hero-banner-content-position: {{ content_position_value }};
     {% render 'spacing-style', settings: section.settings %}
   "
   {% if request.visual_preview_mode %}
@@ -22,6 +34,12 @@
 >
   <div class="hero-banner__media-wrapper">
     {%- if section.settings.image != blank -%}
+      {%- liquid
+        assign desktop_image_class = 'hero-banner__image'
+        if section.settings.mobile_image != blank
+          assign desktop_image_class = 'hero-banner__image hero-banner__image--desktop'
+        endif
+      -%}
       {{
         section.settings.image
         | image_url: width: 3000
@@ -32,11 +50,27 @@
           sizes: sizes,
           width: section.settings.image.width,
           height: section.settings.image.height,
-          class: 'hero-banner__image',
+          class: desktop_image_class,
           alt: section.settings.image.alt | escape
       }}
     {%- else -%}
       {{ 'hero-apparel-1' | placeholder_svg_tag: 'hero-banner__image hero-banner__image--placeholder' }}
+    {%- endif -%}
+
+    {%- if section.settings.mobile_image != blank -%}
+      {{
+        section.settings.mobile_image
+        | image_url: width: 1500
+        | image_tag:
+          loading: 'lazy',
+          fetchpriority: fetch_priority,
+          widths: '375, 550, 750, 1100, 1500',
+          sizes: '100vw',
+          width: section.settings.mobile_image.width,
+          height: section.settings.mobile_image.height,
+          class: 'hero-banner__image hero-banner__image--mobile',
+          alt: section.settings.mobile_image.alt | escape
+      }}
     {%- endif -%}
 
     {%- if section.settings.toggle_overlay -%}
@@ -47,7 +81,11 @@
   <div class="hero-banner__content-wrapper">
     <div class="hero-banner__content">
       {%- if section.settings.heading != blank -%}
-        <h2 class="hero-banner__heading">{{ section.settings.heading | newline_to_br }}</h2>
+        <h2 class="hero-banner__heading hero-banner__heading--{{ section.settings.heading_size }}">{{ section.settings.heading | newline_to_br }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="hero-banner__subheading">{{ section.settings.subheading }}</p>
       {%- endif -%}
 
       {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
@@ -79,7 +117,7 @@
   .hero-banner {
     position: relative;
     display: flex;
-    align-items: flex-end;
+    align-items: var(--hero-banner-content-position, flex-end);
     min-height: var(--hero-banner-min-height, 60svh);
     overflow: hidden;
   }
@@ -102,6 +140,10 @@
     display: block;
   }
 
+  .hero-banner__image--mobile {
+    display: none;
+  }
+
   .hero-banner__image--placeholder {
     background-color: rgb(var(--color-background-rgb));
   }
@@ -117,7 +159,7 @@
     display: flex;
     flex-direction: column;
     align-items: var(--hero-banner-content-alignment, center);
-    gap: 1.5rem;
+    gap: 2rem;
     width: 100%;
   }
 
@@ -126,9 +168,36 @@
     font-weight: var(--font-primary--weight, 400);
     font-size: clamp(2rem, 3.5vw, 2.5rem);
     line-height: 1.2;
-    color: rgb(var(--color-foreground-rgb));
+    color: var(--color-foreground-heading);
     text-align: center;
     margin: 0;
+  }
+
+  .hero-banner__heading--small {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+  }
+
+  .hero-banner__heading--medium {
+    font-size: clamp(2rem, 3.5vw, 2.5rem);
+  }
+
+  .hero-banner__heading--large {
+    font-size: clamp(2rem, 4vw, 3rem);
+  }
+
+  .hero-banner__heading--xlarge {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .hero-banner__subheading {
+    font-family: var(--font-body--family);
+    font-size: clamp(0.875rem, 1.2vw, 1rem);
+    line-height: 1.375;
+    color: var(--color-foreground);
+    text-align: center;
+    margin: 0;
+    max-width: 700px;
   }
 
   .hero-banner__cta-group {
@@ -145,27 +214,36 @@
     height: 3rem;
     padding: 0.25rem 2rem;
     border-radius: 1.5rem;
-    background-color: #ffffff;
-    border: 1px solid #00165a;
-    color: #00165a;
+    background-color: var(--color-primary-button-background);
+    border: 1px solid var(--color-primary-button-border);
+    color: var(--color-primary-button-text);
     font-family: var(--font-accent--family);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.125rem;
     text-transform: uppercase;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     white-space: nowrap;
   }
 
   .hero-banner__btn:hover {
-    background-color: #00165a;
-    color: #ffffff;
+    background-color: var(--color-primary-button-hover-background);
+    color: var(--color-primary-button-hover-text);
+    border-color: var(--color-primary-button-hover-border);
   }
 
   @media screen and (max-width: 749px) {
     .hero-banner {
       min-height: 500px;
+    }
+
+    .hero-banner__image--desktop {
+      display: none;
+    }
+
+    .hero-banner__image--mobile {
+      display: block;
     }
 
     .hero-banner__content-wrapper {
@@ -202,6 +280,11 @@
       "type": "image_picker",
       "id": "image",
       "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "Mobile image"
     },
     {
       "type": "select",
@@ -264,6 +347,34 @@
       "id": "heading",
       "label": "Heading",
       "default": "Worn for the Journey,\nMade from the Tide"
+    },
+    {
+      "type": "select",
+      "id": "heading_size",
+      "label": "Heading size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" },
+        { "value": "xlarge", "label": "Extra large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Content position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "bottom"
     },
     {
       "type": "select",

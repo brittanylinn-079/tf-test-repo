@@ -8,6 +8,24 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "image": "shopify://shop_images/image-desktop-banner-290717104.png",
+        "mobile_image": "shopify://shop_images/488223314-4162144964070648-3784634604601335810-n-1-mobile-banner-290717950.png",
+        "heading": "Love is served, get up to 20% off",
+        "heading_size": "xlarge",
+        "subheading": "Find your Valentine something special and get it delivered right on time.",
+        "content_position": "center",
+        "content_alignment": "center",
+        "section_height": "60svh",
+        "toggle_overlay": false,
+        "button_1_label": "Shop Valentine's Day Gifts",
+        "color_scheme": "scheme-7",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "main": {
       "type": "main-page",
       "blocks": {
@@ -145,6 +163,7 @@
     }
   },
   "order": [
+    "hero-banner",
     "main",
     "form"
   ]
