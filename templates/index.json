@@ -3,19 +3,17 @@
     "hero_banner_main": {
       "type": "hero-banner",
       "settings": {
-        "image": "shopify://shop_images/fair-harbor-hero.png",
-        "section_height": "80svh",
-        "toggle_overlay": true,
-        "overlay_color": "#00000040",
-        "overlay_style": "gradient",
-        "gradient_direction": "to top",
-        "heading": "Worn for the Journey,\nMade from the Tide",
+        "image": "shopify://shop_images/image-desktop-banner-290717104.png",
+        "mobile_image": "shopify://shop_images/488223314-4162144964070648-3784634604601335810-n-1-mobile-banner-290717950.png",
+        "section_height": "60svh",
+        "toggle_overlay": false,
+        "heading": "Love is served, get up to 20% off",
+        "subheading": "Find your Valentine something special and get it delivered right on time.",
         "content_alignment": "center",
-        "button_1_label": "Shop Now",
+        "button_1_label": "Shop Valentine's Day Gifts",
         "button_1_url": "shopify://collections/all",
-        "button_2_label": "Explore",
-        "button_2_url": "shopify://collections/all",
-        "color_scheme": "scheme-5",
+        "button_2_label": "",
+        "color_scheme": "scheme-7",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
