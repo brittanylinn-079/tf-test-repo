@@ -1,0 +1,354 @@
+{% liquid
+  assign section_id = section.id
+%}
+
+<div
+  id="ImpactStats-{{ section_id }}"
+  class="impact-stats color-{{ section.settings.color_scheme }}"
+  style="{% render 'spacing-style', settings: section.settings %}"
+>
+  <div class="impact-stats__media-wrapper">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: section.settings.image.width
+        | image_tag:
+          loading: 'lazy',
+          widths: '375,550,750,1100,1500,1780,2000',
+          sizes: '100vw',
+          width: section.settings.image.width,
+          height: section.settings.image.height,
+          class: 'impact-stats__image',
+          alt: section.settings.image.alt | escape
+      }}
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'impact-stats__image impact-stats__image--placeholder' }}
+    {%- endif -%}
+
+    <div
+      class="impact-stats__overlay"
+      style="--impact-stats-overlay-opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+    ></div>
+  </div>
+
+  <div class="impact-stats__content page-width">
+    {%- if section.blocks.size > 0 -%}
+      <div class="impact-stats__grid">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'stat' -%}
+            <div class="impact-stats__item" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != blank -%}
+                <div class="impact-stats__icon">
+                  {{
+                    block.settings.icon
+                    | image_url: width: 80
+                    | image_tag:
+                      loading: 'lazy',
+                      width: block.settings.icon.width,
+                      height: block.settings.icon.height,
+                      class: 'impact-stats__icon-image',
+                      alt: block.settings.icon.alt | escape
+                  }}
+                </div>
+              {%- endif -%}
+              {%- if block.settings.number != blank -%}
+                <span class="impact-stats__number">{{ block.settings.number }}</span>
+              {%- endif -%}
+              {%- if block.settings.label != blank -%}
+                <span class="impact-stats__label">{{ block.settings.label }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.button_label != blank -%}
+      <a
+        href="{{ section.settings.button_url | default: '#' }}"
+        class="impact-stats__btn"
+      >
+        {{- section.settings.button_label -}}
+      </a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .impact-stats {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    overflow: hidden;
+    padding-block-start: var(--padding-block-start, 48px);
+    padding-block-end: var(--padding-block-end, 48px);
+  }
+
+  .impact-stats__media-wrapper {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .impact-stats__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  .impact-stats__image--placeholder {
+    background-color: rgb(var(--color-background-rgb));
+  }
+
+  .impact-stats__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, var(--impact-stats-overlay-opacity, 0.5)),
+      rgba(0, 0, 0, calc(var(--impact-stats-overlay-opacity, 0.5) * 0.3))
+    );
+    pointer-events: none;
+  }
+
+  .impact-stats__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .impact-stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    width: 100%;
+  }
+
+  .impact-stats__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .impact-stats__icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .impact-stats__icon-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .impact-stats__number {
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight, 700);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    color: var(--color-foreground-heading);
+  }
+
+  .impact-stats__label {
+    font-family: var(--font-body--family);
+    font-size: var(--font-size--sm, 0.875rem);
+    line-height: 1.4;
+    color: var(--color-foreground);
+    max-width: 200px;
+  }
+
+  .impact-stats__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    padding: 0.25rem 2rem;
+    border-radius: var(--style-border-radius-primary-button, 24px);
+    background-color: var(--color-primary-button-background);
+    border: 1px solid var(--color-primary-button-border);
+    color: var(--color-primary-button-text);
+    font-family: var(--font-accent--family);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.125rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+  }
+
+  .impact-stats__btn:hover {
+    background-color: var(--color-primary-button-hover-background);
+    color: var(--color-primary-button-hover-text);
+    border-color: var(--color-primary-button-hover-border);
+  }
+
+  @media screen and (max-width: 749px) {
+    .impact-stats {
+      min-height: 400px;
+    }
+
+    .impact-stats__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .impact-stats__number {
+      font-size: 1.5rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Impact Stats",
+  "tag": "section",
+  "class": "impact-stats-wrapper section-wrapper",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Sustainability"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Appearance"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Statistic",
+      "settings": [
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Number",
+          "default": "100+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Description",
+          "default": "Impact metric"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon"
+        }
+      ]
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Impact Stats",
+      "category": "Content",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "number": "37,166.62g",
+            "label": "plastic bottles recycled to date"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "12",
+            "label": "countries worldwide"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "45+",
+            "label": "sustainability partners"
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": "1.2M+",
+            "label": "items produced sustainably"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
