@@ -1,0 +1,163 @@
+{% liquid
+  assign show_breadcrumb = section.settings.show_breadcrumb
+  assign show_description = section.settings.show_description
+%}
+
+<div
+  class="plp-collection-banner color-{{ section.settings.color_scheme }}"
+  style="
+    {% render 'spacing-style', settings: section.settings %}
+  "
+>
+  <div class="plp-collection-banner__inner page-width">
+    {%- if show_breadcrumb -%}
+      <nav class="plp-breadcrumb" aria-label="Breadcrumb">
+        <ol class="plp-breadcrumb__list">
+          <li class="plp-breadcrumb__item">
+            <a href="/" class="plp-breadcrumb__link">Home</a>
+          </li>
+          <li class="plp-breadcrumb__separator" aria-hidden="true">/</li>
+          <li class="plp-breadcrumb__item" aria-current="page">
+            {{ collection.title }}
+          </li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    <div class="plp-collection-banner__text">
+      <h1 class="plp-collection-banner__title">{{ collection.title }}</h1>
+
+      {%- if show_description and collection.description != blank -%}
+        <div class="plp-collection-banner__description">
+          {{ collection.description }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .plp-collection-banner {
+    padding-block-start: var(--padding-block-start, 24px);
+    padding-block-end: var(--padding-block-end, 24px);
+  }
+
+  .plp-collection-banner__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .plp-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .plp-breadcrumb__link {
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    line-height: 1.33;
+    color: var(--color-foreground);
+    text-decoration: underline;
+  }
+
+  .plp-breadcrumb__separator {
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    line-height: 1.33;
+    color: var(--color-foreground);
+  }
+
+  .plp-breadcrumb__item {
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    line-height: 1.33;
+    color: var(--color-foreground);
+  }
+
+  .plp-collection-banner__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .plp-collection-banner__title {
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2vw + 1rem, 2.5rem);
+    line-height: 1.33;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  .plp-collection-banner__description {
+    font-family: var(--font-body--family);
+    font-size: 0.875rem;
+    line-height: 1.43;
+    color: var(--color-foreground);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection banner"
+    }
+  ]
+}
+{% endschema %}

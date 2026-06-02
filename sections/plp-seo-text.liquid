@@ -1,0 +1,197 @@
+{% liquid
+  assign max_lines = section.settings.max_lines | default: 3
+%}
+
+<div
+  class="plp-seo-text color-{{ section.settings.color_scheme }}"
+  style="
+    --max-lines: {{ max_lines }};
+    {% render 'spacing-style', settings: section.settings %}
+  "
+>
+  <div class="plp-seo-text__inner page-width">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="plp-seo-text__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.body_text != blank -%}
+      <div class="plp-seo-text__body-wrapper">
+        <div class="plp-seo-text__body" id="SeoTextBody-{{ section.id }}">
+          {{ section.settings.body_text }}
+        </div>
+        <button
+          type="button"
+          class="plp-seo-text__toggle"
+          id="SeoTextToggle-{{ section.id }}"
+          aria-expanded="false"
+          aria-controls="SeoTextBody-{{ section.id }}"
+        >
+          <span class="plp-seo-text__toggle-more">View more</span>
+          <span class="plp-seo-text__toggle-less">View less</span>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% javascript %}
+  import { Component } from '@theme/component';
+
+  class PlpSeoText extends Component {
+    connectedCallback() {
+      super.connectedCallback();
+
+      const toggle = this.querySelector('[class*="plp-seo-text__toggle"]');
+      const body = this.querySelector('[class*="plp-seo-text__body"]');
+
+      if (!toggle || !body) return;
+
+      toggle.addEventListener('click', () => {
+        const isExpanded = body.classList.toggle('plp-seo-text__body--expanded');
+        toggle.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        toggle.classList.toggle('plp-seo-text__toggle--expanded', isExpanded);
+      });
+    }
+  }
+
+  customElements.define('plp-seo-text', PlpSeoText);
+{% endjavascript %}
+
+{% stylesheet %}
+  .plp-seo-text {
+    padding-block-start: var(--padding-block-start, 32px);
+    padding-block-end: var(--padding-block-end, 32px);
+  }
+
+  .plp-seo-text__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .plp-seo-text__eyebrow {
+    font-family: var(--font-body--family);
+    font-size: 0.75rem;
+    line-height: 1.33;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-foreground);
+    margin: 0;
+  }
+
+  .plp-seo-text__body-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .plp-seo-text__body {
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--color-foreground);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--max-lines, 3);
+  }
+
+  .plp-seo-text__body--expanded {
+    -webkit-line-clamp: unset;
+    display: block;
+  }
+
+  .plp-seo-text__toggle {
+    font-family: var(--font-body--family);
+    font-size: 1rem;
+    line-height: 1.5;
+    font-weight: 700;
+    color: var(--color-foreground);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: start;
+    width: fit-content;
+  }
+
+  .plp-seo-text__toggle .plp-seo-text__toggle-less {
+    display: none;
+  }
+
+  .plp-seo-text__toggle--expanded .plp-seo-text__toggle-more {
+    display: none;
+  }
+
+  .plp-seo-text__toggle--expanded .plp-seo-text__toggle-less {
+    display: inline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "SEO text",
+  "tag": "plp-seo-text",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow heading",
+      "default": "Men's Clothing"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body text"
+    },
+    {
+      "type": "number",
+      "id": "max_lines",
+      "label": "Max visible lines",
+      "default": 3
+    },
+    {
+      "type": "header",
+      "content": "Section layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "SEO text"
+    }
+  ]
+}
+{% endschema %}

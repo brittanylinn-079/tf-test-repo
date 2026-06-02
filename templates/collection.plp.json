@@ -1,0 +1,251 @@
+{
+  "sections": {
+    "plp-collection-banner": {
+      "type": "plp-collection-banner",
+      "settings": {
+        "show_breadcrumb": true,
+        "show_description": true,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 24,
+        "padding-block-end": 0
+      }
+    },
+    "plp-category-slider": {
+      "type": "plp-category-slider",
+      "settings": {
+        "card_color": "#F4F0ED",
+        "gap": 16,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 40,
+        "padding-block-end": 40
+      },
+      "blocks": {
+        "card-1": {
+          "type": "category-card",
+          "settings": {
+            "title": "Shirts & Button Downs",
+            "subtitle": "Lorem ipsum dolor sit amet",
+            "image": "shopify://shop_images/3x4-ratio-mobile-banner-I773139686382343263823329.jpg"
+          }
+        },
+        "card-2": {
+          "type": "category-card",
+          "settings": {
+            "title": "Long Sleeve Tees",
+            "subtitle": "Lorem ipsum dolor sit amet",
+            "image": "shopify://shop_images/3x4-ratio-mobile-banner-I773139686382346263823329.jpg"
+          }
+        },
+        "card-3": {
+          "type": "category-card",
+          "settings": {
+            "title": "Sweatshirts & Hoodies",
+            "subtitle": "Lorem ipsum dolor sit amet",
+            "image": "shopify://shop_images/3x4-ratio-mobile-banner-I773139686382349263823329.jpg"
+          }
+        },
+        "card-4": {
+          "type": "category-card",
+          "settings": {
+            "title": "Pants & Denim",
+            "subtitle": "Lorem ipsum dolor sit amet",
+            "image": "shopify://shop_images/3x4-ratio-mobile-banner-I773139686382352263823329.jpg"
+          }
+        },
+        "card-5": {
+          "type": "category-card",
+          "settings": {
+            "title": "Shorts",
+            "subtitle": "Lorem ipsum dolor sit amet",
+            "image": "shopify://shop_images/3x4-ratio-mobile-banner-I773139686382355263823329.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ]
+    },
+    "main": {
+      "type": "main-collection",
+      "blocks": {
+        "filters": {
+          "type": "filters",
+          "static": true,
+          "settings": {
+            "enable_filtering": true,
+            "filter_style": "horizontal",
+            "filter_width": "centered",
+            "text_label_case": "default",
+            "show_swatch_label": false,
+            "show_filter_label": false,
+            "enable_sorting": true,
+            "enable_grid_density": false,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "padding-block-start": 8,
+            "padding-block-end": 8,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0,
+            "facets_margin_bottom": 8,
+            "facets_margin_right": 20
+          }
+        },
+        "product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 4,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "card-gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "adapt",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "review": {
+              "type": "review",
+              "settings": {}
+            },
+            "product-title": {
+              "type": "product-title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 4,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "h6",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "swatches": {
+              "type": "swatches",
+              "settings": {}
+            }
+          },
+          "block_order": [
+            "card-gallery",
+            "review",
+            "product-title",
+            "price",
+            "swatches"
+          ]
+        }
+      },
+      "settings": {
+        "layout_type": "grid",
+        "product_card_size": "medium",
+        "mobile_product_card_size": "small",
+        "enable_infinite_scroll": true,
+        "product_grid_width": "centered",
+        "full_width_on_mobile": true,
+        "columns_gap_horizontal": 15,
+        "columns_gap_vertical": 24,
+        "padding-inline-start": 0,
+        "padding-inline-end": 0,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "plp-lookbook-banner": {
+      "type": "plp-lookbook-banner",
+      "settings": {
+        "image": "shopify://shop_images/lookbook-desktop-and-mobile-plp-81910642.jpg",
+        "heading": "Shop the Look",
+        "overlay_opacity": 16,
+        "section_height": "medium",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 24,
+        "padding-block-end": 24
+      }
+    },
+    "plp-in-grid-banner": {
+      "type": "plp-in-grid-banner",
+      "settings": {
+        "image": "shopify://shop_images/in-grid-banner-desktop-and-mobile-plp-81910766.jpg",
+        "heading": "Shop BreezeKnit™",
+        "link_text": "Shop now",
+        "overlay_opacity": 20,
+        "min_height": 339,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "plp-seo-text": {
+      "type": "plp-seo-text",
+      "settings": {
+        "eyebrow": "Men's Clothing",
+        "body_text": "<p>Sun-soaked swim and laid-back essentials capture those perfect moments between waves and wandering in our new collection, designed to carry you effortlessly from the beach to wherever the day takes you, with comfort, style, and a sense of endless summer.</p>",
+        "max_lines": 3,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    }
+  },
+  "order": [
+    "plp-collection-banner",
+    "plp-category-slider",
+    "main",
+    "plp-lookbook-banner",
+    "plp-in-grid-banner",
+    "plp-seo-text"
+  ]
+}

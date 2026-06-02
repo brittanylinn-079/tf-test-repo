@@ -1,0 +1,216 @@
+{% liquid
+  assign overlay_decimal = section.settings.overlay_opacity | times: 1.0 | divided_by: 100.0
+  assign height = section.settings.section_height
+  case height
+    when 'small'
+      assign height_value = '250px'
+    when 'medium'
+      assign height_value = '343px'
+    when 'large'
+      assign height_value = '450px'
+  endcase
+%}
+
+<div
+  class="plp-lookbook-banner color-{{ section.settings.color_scheme }}"
+  style="
+    --lookbook-height: {{ height_value }};
+    --lookbook-overlay-opacity: {{ overlay_decimal }};
+    {% render 'spacing-style', settings: section.settings %}
+  "
+>
+  <div class="plp-lookbook-banner__wrapper page-width">
+    <div class="plp-lookbook-banner__card">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: section.settings.image.width
+          | image_tag:
+            sizes: '(min-width: 750px) 100vw, 100vw',
+            widths: '375,550,750,1100,1500',
+            loading: 'lazy',
+            class: 'plp-lookbook-banner__image',
+            alt: section.settings.heading | escape
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'plp-lookbook-banner__image plp-lookbook-banner__image--placeholder' }}
+      {%- endif -%}
+
+      <div class="plp-lookbook-banner__overlay"></div>
+
+      <div class="plp-lookbook-banner__content">
+        {%- if section.settings.heading != blank -%}
+          {%- if section.settings.link_url != blank -%}
+            <a href="{{ section.settings.link_url }}" class="plp-lookbook-banner__heading-link">
+              <h2 class="plp-lookbook-banner__heading">{{ section.settings.heading }}</h2>
+            </a>
+          {%- else -%}
+            <h2 class="plp-lookbook-banner__heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .plp-lookbook-banner {
+    padding-block-start: var(--padding-block-start, 24px);
+    padding-block-end: var(--padding-block-end, 24px);
+  }
+
+  .plp-lookbook-banner__card {
+    position: relative;
+    min-height: var(--lookbook-height, 343px);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .plp-lookbook-banner__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plp-lookbook-banner__image--placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plp-lookbook-banner__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, var(--lookbook-overlay-opacity, 0.16)) 100%);
+    pointer-events: none;
+  }
+
+  .plp-lookbook-banner__content {
+    position: relative;
+    z-index: 1;
+    padding: 24px 16px;
+  }
+
+  .plp-lookbook-banner__heading {
+    font-family: var(--font-heading--family);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.33;
+    color: #fff;
+    margin: 0;
+  }
+
+  .plp-lookbook-banner__heading-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  @media screen and (min-width: 750px) {
+    .plp-lookbook-banner__heading {
+      font-size: 2rem;
+      line-height: 1.25;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Lookbook banner",
+  "tag": "section",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop the Look"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "default": 16
+    },
+    {
+      "type": "select",
+      "id": "section_height",
+      "label": "Section height",
+      "options": [
+        {
+          "value": "small",
+          "label": "Small"
+        },
+        {
+          "value": "medium",
+          "label": "Medium"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Section layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    }
+  ],
+  "presets": [
+    {
+      "name": "Lookbook banner"
+    }
+  ]
+}
+{% endschema %}
