@@ -165,239 +165,239 @@
       {% endif %}
     </div>
   {% endif %}
-
-  {% stylesheet %}
-    .cart-cross-sell {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .cart-cross-sell__section {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .cart-cross-sell__header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 20px 8px 20px;
-      background-color: #F4F0ED;
-    }
-
-    .cart-cross-sell__heading {
-      font-family: var(--font-body--family);
-      font-weight: 700;
-      font-size: 12px;
-      line-height: 16px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #00165A;
-    }
-
-    .cart-cross-sell__products {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .cart-cross-sell__product-card {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      background-color: #F4F0ED;
-    }
-
-    .cart-cross-sell__product-content {
-      display: flex;
-      flex-direction: row;
-      gap: 15px;
-      width: 100%;
-      max-width: 306px;
-    }
-
-    .cart-cross-sell__product-image-link {
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-
-    .cart-cross-sell__product-image {
-      width: 72px;
-      height: 96px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .cart-cross-sell__product-image--carousel {
-      height: 97px;
-    }
-
-    .cart-cross-sell__product-info {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cart-cross-sell__ratings {
-      display: flex;
-      flex-direction: row;
-      gap: 4px;
-      align-items: center;
-    }
-
-    .cart-cross-sell__stars {
-      width: 66px;
-      height: 10px;
-      display: block;
-    }
-
-    .cart-cross-sell__rating-value {
-      font-family: var(--font-body--family);
-      font-weight: 400;
-      font-size: 12px;
-      line-height: 16px;
-      color: #00165A;
-    }
-
-    .cart-cross-sell__product-title {
-      font-family: var(--font-body--family);
-      font-weight: 400;
-      font-size: 14px;
-      line-height: 20px;
-      color: #00165A;
-      text-decoration: none;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .cart-cross-sell__product-price {
-      font-family: var(--font-body--family);
-      font-weight: 700;
-      font-size: 14px;
-      line-height: 20px;
-      color: #00165A;
-    }
-
-    .cart-cross-sell__select-size {
-      font-family: var(--font-body--family);
-      font-weight: 400;
-      font-size: 14px;
-      line-height: 20px;
-      color: #00165A;
-      text-decoration: underline;
-    }
-
-    .cart-cross-sell__divider-line {
-      height: 1px;
-      background-color: #F4F0ED;
-      margin-inline: 16px;
-    }
-
-    .cart-cross-sell__bundle {
-      padding: 0 16px 16px 16px;
-      overflow: hidden;
-    }
-
-    .cart-cross-sell__bundle-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 0 0 0;
-      gap: 40px;
-    }
-
-    .cart-cross-sell__nav-arrows {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .cart-cross-sell__nav-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      padding: 0;
-      background: none;
-      border: none;
-      cursor: pointer;
-      color: #00165A;
-      overflow: hidden;
-    }
-
-    .cart-cross-sell__nav-arrow svg {
-      width: 24px;
-      height: 24px;
-    }
-
-    .cart-cross-sell__nav-arrow--prev[disabled] {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    .cart-cross-sell__nav-arrow--next[disabled] {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    .cart-cross-sell__carousel {
-      display: flex;
-      flex-direction: row;
-      gap: 16px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      padding: 16px 0;
-      scrollbar-width: none;
-    }
-
-    .cart-cross-sell__carousel::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cart-cross-sell__carousel-card {
-      flex: 0 0 274px;
-      scroll-snap-align: start;
-      background-color: #F4F0ED;
-      border-radius: 0;
-      padding: 16px;
-    }
-
-    .cart-cross-sell__carousel-content {
-      display: flex;
-      flex-direction: row;
-      gap: 15px;
-      width: 242px;
-    }
-
-    .cart-cross-sell__dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .cart-cross-sell__dot {
-      width: 24px;
-      height: 6px;
-      border-radius: 8px;
-      background-color: #C8D5E4;
-      border: 1px solid #C8D5E4;
-      transition: background-color 0.2s ease;
-    }
-
-    .cart-cross-sell__dot--active {
-      background-color: #00165A;
-      border-color: #00165A;
-    }
-  {% endstylesheet %}
 {% endif %}
+
+{% stylesheet %}
+  .cart-cross-sell {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cart-cross-sell__section {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cart-cross-sell__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 20px 8px 20px;
+    background-color: #F4F0ED;
+  }
+
+  .cart-cross-sell__heading {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #00165A;
+  }
+
+  .cart-cross-sell__products {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .cart-cross-sell__product-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: #F4F0ED;
+  }
+
+  .cart-cross-sell__product-content {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 100%;
+    max-width: 306px;
+  }
+
+  .cart-cross-sell__product-image-link {
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .cart-cross-sell__product-image {
+    width: 72px;
+    height: 96px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .cart-cross-sell__product-image--carousel {
+    height: 97px;
+  }
+
+  .cart-cross-sell__product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cart-cross-sell__ratings {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .cart-cross-sell__stars {
+    width: 66px;
+    height: 10px;
+    display: block;
+  }
+
+  .cart-cross-sell__rating-value {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #00165A;
+  }
+
+  .cart-cross-sell__product-title {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #00165A;
+    text-decoration: none;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cart-cross-sell__product-price {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    color: #00165A;
+  }
+
+  .cart-cross-sell__select-size {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #00165A;
+    text-decoration: underline;
+  }
+
+  .cart-cross-sell__divider-line {
+    height: 1px;
+    background-color: #F4F0ED;
+    margin-inline: 16px;
+  }
+
+  .cart-cross-sell__bundle {
+    padding: 0 16px 16px 16px;
+    overflow: hidden;
+  }
+
+  .cart-cross-sell__bundle-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 0 0 0;
+    gap: 40px;
+  }
+
+  .cart-cross-sell__nav-arrows {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .cart-cross-sell__nav-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #00165A;
+    overflow: hidden;
+  }
+
+  .cart-cross-sell__nav-arrow svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cart-cross-sell__nav-arrow--prev[disabled] {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .cart-cross-sell__nav-arrow--next[disabled] {
+    opacity: 0.3;
+    cursor: default;
+  }
+
+  .cart-cross-sell__carousel {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding: 16px 0;
+    scrollbar-width: none;
+  }
+
+  .cart-cross-sell__carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cart-cross-sell__carousel-card {
+    flex: 0 0 274px;
+    scroll-snap-align: start;
+    background-color: #F4F0ED;
+    border-radius: 0;
+    padding: 16px;
+  }
+
+  .cart-cross-sell__carousel-content {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    width: 242px;
+  }
+
+  .cart-cross-sell__dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cart-cross-sell__dot {
+    width: 24px;
+    height: 6px;
+    border-radius: 8px;
+    background-color: #C8D5E4;
+    border: 1px solid #C8D5E4;
+    transition: background-color 0.2s ease;
+  }
+
+  .cart-cross-sell__dot--active {
+    background-color: #00165A;
+    border-color: #00165A;
+  }
+{% endstylesheet %}
