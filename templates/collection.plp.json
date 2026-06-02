@@ -9,6 +9,21 @@
  */
 {
   "sections": {
+    "plp-hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "section_height": "60svh",
+        "toggle_overlay": true,
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "heading": "Men's Clothing",
+        "content_alignment": "center",
+        "button_1_label": "Shop Now",
+        "color_scheme": "scheme-5",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "plp-collection-banner": {
       "type": "plp-collection-banner",
       "settings": {
@@ -250,6 +265,7 @@
     }
   },
   "order": [
+    "plp-hero-banner",
     "plp-collection-banner",
     "plp-category-slider",
     "main",
