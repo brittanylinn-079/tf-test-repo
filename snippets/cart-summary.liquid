@@ -225,7 +225,31 @@
     else
       assign total_price = cart.total_price | money
     endif
+
+    assign total_savings_cents = 0
+    for item in cart.items
+      if item.variant.compare_at_price > item.variant.price
+        assign item_savings = item.variant.compare_at_price | minus: item.variant.price
+        assign item_savings_total = item_savings | times: item.quantity
+        assign total_savings_cents = total_savings_cents | plus: item_savings_total
+      endif
+    endfor
+    for discount in cart.cart_level_discount_applications
+      assign total_savings_cents = total_savings_cents | plus: discount.total_allocated_amount
+    endfor
+    for item in cart.items
+      for discount in item.line_level_discount_allocations
+        assign total_savings_cents = total_savings_cents | plus: discount.amount
+      endfor
+    endfor
   -%}
+
+  {% if total_savings_cents > 0 %}
+    <div class="cart-drawer__savings-line">
+      <span class="cart-drawer__savings-label">Total Savings</span>
+      <span class="cart-drawer__savings-value">-{{ total_savings_cents | money }}</span>
+    </div>
+  {% endif %}
 
   <div class="cart-totals__container{% if settings.show_installments %} cart-totals__container--has-installments{% endif %}">
     <span
@@ -261,7 +285,7 @@
   <button
     type="submit"
     id="checkout"
-    class="cart__checkout-button button"
+    class="cart__checkout-button button cart__checkout-button--redesigned"
     name="checkout"
     {% if cart == empty %}
       disabled
@@ -269,9 +293,11 @@
     form="cart-form"
   >
     <span class="button-text">
-      {{ 'content.checkout' | t }}
+      CHECKOUT
     </span>
   </button>
+
+  <p class="cart-drawer__shipping-note">Shipping & taxes calculated at checkout</p>
 
   {% if additional_checkout_buttons and settings.show_accelerated_checkout_buttons %}
     <div
@@ -604,5 +630,83 @@
     .cart-summary--extend {
       height: 100%;
     }
+  }
+
+  /* Cart drawer redesigned summary */
+  .cart-drawer__savings-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: 8px;
+  }
+
+  .cart-drawer__savings-label {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #AF5312;
+  }
+
+  .cart-drawer__savings-value {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    color: #AF5312;
+  }
+
+  .cart-drawer .cart-totals__total-label {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    color: #00165A;
+  }
+
+  .cart-drawer .cart-totals__total-value {
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    color: #00165A;
+  }
+
+  .cart__checkout-button--redesigned {
+    border-radius: 24px;
+    background-color: #00165A;
+    color: #FFFFFF;
+    font-family: var(--font-body--family);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    height: 48px;
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart__checkout-button--redesigned:hover {
+    background-color: #001247;
+  }
+
+  .cart__checkout-button--redesigned .button-text {
+    color: #FFFFFF;
+  }
+
+  .cart-drawer__shipping-note {
+    font-family: var(--font-body--family);
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #436389;
+    text-align: center;
+    margin: 0;
   }
 {% endstylesheet %}

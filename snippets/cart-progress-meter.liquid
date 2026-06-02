@@ -1,0 +1,197 @@
+{% doc %}
+  Cart Progress Meter
+
+  Renders a tiered progress bar showing distance to free shipping and free gift thresholds.
+
+  @example
+  {% render 'cart-progress-meter' %}
+{% enddoc %}
+
+{% if settings.cart_show_progress_meter %}
+  {% liquid
+    assign shipping_threshold_cents = settings.cart_free_shipping_threshold | times: 100
+    assign gift_threshold_cents = settings.cart_free_gift_threshold | times: 100
+    assign cart_total = cart.total_price
+
+    assign shipping_met = false
+    assign gift_met = false
+
+    if cart_total >= shipping_threshold_cents
+      assign shipping_met = true
+    endif
+
+    if cart_total >= gift_threshold_cents
+      assign gift_met = true
+    endif
+
+    if gift_met
+      assign progress_message = 'You unlocked Free Shipping & a Free Gift!'
+      assign progress_percent = 100
+    elsif shipping_met
+      assign remaining_cents = gift_threshold_cents | minus: cart_total
+      assign remaining_dollars = remaining_cents | money
+      assign progress_message_prefix = 'Add '
+      assign progress_message_suffix = ' to unlock a Free Gift!'
+      assign progress_percent_raw = cart_total | times: 100 | divided_by: gift_threshold_cents
+      if progress_percent_raw > 100
+        assign progress_percent = 100
+      else
+        assign progress_percent = progress_percent_raw
+      endif
+    else
+      assign remaining_cents = shipping_threshold_cents | minus: cart_total
+      assign remaining_dollars = remaining_cents | money
+      assign progress_message_prefix = 'Add '
+      assign progress_message_suffix = ' to unlock Free Shipping!'
+      assign progress_percent_raw = cart_total | times: 100 | divided_by: shipping_threshold_cents
+      if progress_percent_raw > 100
+        assign progress_percent = 100
+      else
+        assign progress_percent = progress_percent_raw
+      endif
+    endif
+  %}
+
+  <div class="cart-progress-meter">
+    <p class="cart-progress-meter__message">
+      {% if gift_met %}
+        {{ progress_message }}
+      {% else %}
+        {{ progress_message_prefix }}{{ remaining_dollars }}{{ progress_message_suffix }}
+      {% endif %}
+    </p>
+
+    <div class="cart-progress-meter__bar-wrapper">
+      <div class="cart-progress-meter__bar-track">
+        <div
+          class="cart-progress-meter__bar-fill"
+          style="width: {{ progress_percent }}%;"
+        ></div>
+      </div>
+
+      <div class="cart-progress-meter__tiers">
+        <div class="cart-progress-meter__tier{% if shipping_met %} cart-progress-meter__tier--met{% endif %}">
+          <span class="cart-progress-meter__tier-icon">
+            {{ 'icon.svg' | inline_asset_content }}
+          </span>
+          <span class="cart-progress-meter__tier-label">Free Shipping</span>
+        </div>
+        <div class="cart-progress-meter__tier{% if gift_met %} cart-progress-meter__tier--met{% endif %}">
+          <span class="cart-progress-meter__tier-icon">
+            {{ 'icon.svg' | inline_asset_content }}
+          </span>
+          <span class="cart-progress-meter__tier-label">Free Gift</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% stylesheet %}
+    .cart-progress-meter {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px 24px 16px;
+      background-color: #FFFFFF;
+    }
+
+    .cart-progress-meter__message {
+      font-family: var(--font-body--family);
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 16px;
+      text-align: center;
+      color: #00165A;
+      margin: 0;
+    }
+
+    .cart-progress-meter__bar-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 306px;
+
+      @media screen and (min-width: 750px) {
+        max-width: 480px;
+      }
+    }
+
+    .cart-progress-meter__bar-track {
+      height: 10px;
+      background-color: #C8D5E4;
+      border-radius: 20px 0 0 20px;
+      overflow: hidden;
+      padding: 0;
+      margin: 8px 0;
+    }
+
+    .cart-progress-meter__bar-fill {
+      height: 100%;
+      background-color: #00165A;
+      border-radius: 20px;
+      transition: width 0.3s ease;
+      min-width: 0;
+    }
+
+    .cart-progress-meter__tiers {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 64px;
+      padding: 6px 80px;
+      pointer-events: none;
+
+      @media screen and (min-width: 750px) {
+        gap: 148px;
+      }
+    }
+
+    .cart-progress-meter__tier {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5.5px;
+    }
+
+    .cart-progress-meter__tier-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 15px;
+      background-color: #00165A;
+      overflow: hidden;
+      padding: 3px;
+    }
+
+    .cart-progress-meter__tier-icon svg {
+      width: 12px;
+      height: 12px;
+      color: #FFFFFF;
+      fill: none;
+      stroke: currentColor;
+    }
+
+    .cart-progress-meter__tier--met .cart-progress-meter__tier-icon {
+      background-color: #00165A;
+    }
+
+    .cart-progress-meter__tier-label {
+      font-family: var(--font-body--family);
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      text-align: center;
+      color: #00165A;
+      white-space: nowrap;
+    }
+  {% endstylesheet %}
+{% endif %}
