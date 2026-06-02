@@ -1,0 +1,182 @@
+
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+
+<div
+  class="
+    section
+    section--page-width
+    collection-hero
+    color-{{ section.settings.color_scheme }}
+  "
+  style="
+    --padding-block-start: {{ section.settings.padding-block-start }}px;
+    --padding-block-end: {{ section.settings.padding-block-end }}px;
+  "
+>
+  <div class="collection-hero__inner">
+    {% if section.settings.show_breadcrumb %}
+      <nav class="collection-hero__breadcrumb" aria-label="Breadcrumb">
+        <ol class="collection-hero__breadcrumb-list">
+          <li class="collection-hero__breadcrumb-item">
+            <a href="/" class="collection-hero__breadcrumb-link collection-hero__breadcrumb-link--underline">Home</a>
+          </li>
+          <li class="collection-hero__breadcrumb-separator" aria-hidden="true">/</li>
+          <li class="collection-hero__breadcrumb-item" aria-current="page">
+            <span class="collection-hero__breadcrumb-current">{{ collection.title }}</span>
+          </li>
+        </ol>
+      </nav>
+    {% endif %}
+
+    <div class="collection-hero__text">
+      <h1 class="collection-hero__title">{{ collection.title }}</h1>
+
+      {% if section.settings.show_description and collection.description != blank %}
+        <div class="collection-hero__description">
+          {{ collection.description }}
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .collection-hero {
+    padding-block-start: var(--padding-block-start, 24px);
+    padding-block-end: var(--padding-block-end, 24px);
+  }
+
+  .collection-hero__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-inline: var(--padding-sm);
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-hero__inner {
+      padding-inline: 0;
+    }
+  }
+
+  .collection-hero__breadcrumb-list {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .collection-hero__breadcrumb-link,
+  .collection-hero__breadcrumb-current,
+  .collection-hero__breadcrumb-separator {
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--color-foreground);
+  }
+
+  .collection-hero__breadcrumb-link--underline {
+    text-decoration: underline;
+  }
+
+  .collection-hero__breadcrumb-link:hover {
+    opacity: 0.7;
+  }
+
+  .collection-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .collection-hero__title {
+    font-family: var(--font-heading--family);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 400;
+    margin: 0;
+    color: var(--color-foreground-heading);
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-hero__title {
+      font-size: 40px;
+      line-height: 48px;
+    }
+  }
+
+  .collection-hero__description {
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-foreground);
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-hero__description {
+      font-size: 16px;
+      line-height: 24px;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection hero",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumb",
+      "label": "Show breadcrumb",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show description",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-10"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

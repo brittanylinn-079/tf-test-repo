@@ -1,0 +1,283 @@
+
+
+<div class="section-background color-{{ section.settings.color_scheme }}"></div>
+
+<div
+  class="
+    section
+    plp-category-slider
+    color-{{ section.settings.color_scheme }}
+  "
+  style="
+    --padding-block-start: {{ section.settings.padding-block-start }}px;
+    --padding-block-end: {{ section.settings.padding-block-end }}px;
+  "
+>
+  <div class="plp-category-slider__scroll-container">
+    {% for block in section.blocks %}
+      {% if block.type == 'category-card' %}
+        {% liquid
+          assign card_collection = block.settings.collection
+          assign card_url = '#'
+          if card_collection != blank
+            assign card_url = card_collection.url
+          endif
+        %}
+        <a
+          href="{{ card_url }}"
+          class="plp-category-slider__card color-{{ section.settings.card_color_scheme }}"
+          {{ block.shopify_attributes }}
+        >
+          <div class="plp-category-slider__card-image-wrapper">
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | image_url: width: block.settings.image.width
+                | image_tag:
+                  sizes: '(min-width: 750px) 220px, 145px',
+                  widths: '145,220,290,440',
+                  loading: 'lazy',
+                  class: 'plp-category-slider__card-image',
+                  alt: block.settings.title
+              }}
+            {% else %}
+              <div class="plp-category-slider__card-placeholder">
+                {{ 'collection-1' | placeholder_svg_tag }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="plp-category-slider__card-details">
+            <div class="plp-category-slider__card-title">
+              {{ block.settings.title }}
+            </div>
+            {% if block.settings.description != blank %}
+              <div class="plp-category-slider__card-description">
+                {{ block.settings.description }}
+              </div>
+            {% endif %}
+          </div>
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .plp-category-slider {
+    padding-block-start: var(--padding-block-start, 40px);
+    padding-block-end: var(--padding-block-end, 40px);
+    overflow: hidden;
+  }
+
+  .plp-category-slider__scroll-container {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-inline: var(--padding-sm);
+  }
+
+  .plp-category-slider__scroll-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .plp-category-slider__scroll-container {
+      padding-inline: var(--padding-2xl);
+    }
+  }
+
+  .plp-category-slider__card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex-shrink: 0;
+    min-width: 145px;
+    max-width: 145px;
+    scroll-snap-align: start;
+    text-decoration: none;
+    color: inherit;
+    padding-block-end: 16px;
+    background-color: var(--color-background);
+  }
+
+  @media screen and (min-width: 750px) {
+    .plp-category-slider__card {
+      min-width: 220px;
+      max-width: 220px;
+    }
+  }
+
+  .plp-category-slider__card:hover {
+    opacity: 0.85;
+  }
+
+  .plp-category-slider__card-image-wrapper {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+  }
+
+  .plp-category-slider__card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plp-category-slider__card-placeholder {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-background);
+  }
+
+  .plp-category-slider__card-placeholder svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .plp-category-slider__card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .plp-category-slider__card-title {
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--color-foreground);
+  }
+
+  .plp-category-slider__card-description {
+    font-family: var(--font-body--family);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--color-foreground);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Category slider",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Layout"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-10"
+    },
+    {
+      "type": "color_scheme",
+      "id": "card_color_scheme",
+      "label": "Card color scheme",
+      "default": "scheme-11"
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category-card",
+      "name": "Category card",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Category"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Lorem ipsum dolor sit amet"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Category slider",
+      "category": "Collection",
+      "blocks": [
+        {
+          "type": "category-card",
+          "settings": {
+            "title": "Shirts & Button Downs",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        },
+        {
+          "type": "category-card",
+          "settings": {
+            "title": "Long Sleeve Tees",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        },
+        {
+          "type": "category-card",
+          "settings": {
+            "title": "Sweatshirts & Hoodies",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        },
+        {
+          "type": "category-card",
+          "settings": {
+            "title": "Pants & Denim",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        },
+        {
+          "type": "category-card",
+          "settings": {
+            "title": "Shorts",
+            "description": "Lorem ipsum dolor sit amet"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
