@@ -2,7 +2,7 @@
   assign max_lines = section.settings.max_lines | default: 3
 %}
 
-<div
+<plp-seo-text
   class="plp-seo-text color-{{ section.settings.color_scheme }}"
   style="
     --max-lines: {{ max_lines }};
@@ -32,7 +32,7 @@
       </div>
     {%- endif -%}
   </div>
-</div>
+</plp-seo-text>
 
 {% javascript %}
   import { Component } from '@theme/component';
@@ -58,6 +58,10 @@
 {% endjavascript %}
 
 {% stylesheet %}
+  plp-seo-text {
+    display: block;
+  }
+
   .plp-seo-text {
     padding-block-start: var(--padding-block-start, 32px);
     padding-block-end: var(--padding-block-end, 32px);
@@ -132,7 +136,7 @@
 {% schema %}
 {
   "name": "SEO text",
-  "tag": "plp-seo-text",
+  "tag": "section",
   "enabled_on": {
     "templates": ["collection"]
   },
