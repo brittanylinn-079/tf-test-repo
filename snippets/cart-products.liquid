@@ -272,9 +272,9 @@
                           {%- assign option_name_lower = option.name | downcase -%}
                           {%- if option_name_lower == 'size' -%}
                             <a href="{{ item.product.url }}" class="cart-items__size-pill">
-                              <span class="cart-items__size-pill-label">Size: {{ option.value }}</span>
+                              <span class="cart-items__size-pill-label">{{ option.value }}</span>
                               <span class="cart-items__size-pill-arrow">
-                                {{ 'icon-caret.svg' | inline_asset_content }}
+                                {{ 'sort-arrows-2.svg' | inline_asset_content }}
                               </span>
                             </a>
                           {%- endif -%}
@@ -1045,13 +1045,12 @@
     align-items: center;
     justify-content: center;
     width: 10px;
-    height: 10px;
-    transform: rotate(90deg);
+    height: 25px;
   }
 
   .cart-drawer .cart-items__size-pill-arrow svg {
     width: 10px;
-    height: 10px;
+    height: 25px;
     color: #00165A;
   }
 
@@ -1070,6 +1069,7 @@
     height: 24px;
     width: 110px;
     border-radius: 24px;
+    border: 1px solid #C8D5E4;
     overflow: hidden;
   }
 
@@ -1131,7 +1131,7 @@
     font-weight: 400;
     font-size: 12px;
     line-height: 16px;
-    color: #436389;
+    color: #00165A;
     text-decoration: line-through;
     display: block;
   }

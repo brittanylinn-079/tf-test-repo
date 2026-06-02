@@ -204,7 +204,7 @@
                   >
                     Your Cart
                   </h2>
-                  <span class="cart-drawer__items-count">({{ cart.item_count }} items)</span>
+                  <span class="cart-drawer__items-count">({{ cart.item_count }} {{ cart.item_count | pluralize: 'item', 'items' }})</span>
                 </div>
 
                 <button
@@ -742,19 +742,24 @@
 
   .cart-drawer__heading--redesigned {
     font-family: var(--font-heading--family);
-    font-weight: 700;
+    font-weight: 400;
     font-size: 20px;
     line-height: 28px;
     color: #00165A;
     margin: 0;
+
+    @media screen and (min-width: 750px) {
+      font-size: 24px;
+      line-height: 32px;
+    }
   }
 
   .cart-drawer__items-count {
     font-family: var(--font-body--family);
     font-weight: 400;
-    font-size: 14px;
-    line-height: 20px;
-    color: #436389;
+    font-size: 12px;
+    line-height: 16px;
+    color: #00165A;
   }
 
   .cart-drawer__close-button--redesigned {
@@ -787,7 +792,7 @@
 
   .cart-drawer__cross-sell-divider {
     height: 1px;
-    background-color: #C8D5E4;
+    background-color: #F4F0ED;
     margin-inline: 16px;
   }
 
@@ -795,7 +800,7 @@
   @media screen and (min-width: 750px) {
     .cart-drawer__dialog {
       width: 512px;
-      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+      box-shadow: 1px 1px 14px rgba(44, 51, 91, 0.15);
     }
   }
 {% endstylesheet %}
