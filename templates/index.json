@@ -3,7 +3,7 @@
     "hero_banner_main": {
       "type": "hero-banner",
       "settings": {
-        "image": "shopify://shop_images/fair-harbor-hero.png",
+        "image": "shopify://shop_images/hero-banner-mobile-banner-29814644.png",
         "section_height": "80svh",
         "toggle_overlay": true,
         "overlay_color": "#00000040",
@@ -13,7 +13,7 @@
         "content_alignment": "center",
         "button_1_label": "Shop Now",
         "button_1_url": "shopify://collections/all",
-        "button_2_label": "Explore",
+        "button_2_label": "Shop Now",
         "button_2_url": "shopify://collections/all",
         "color_scheme": "scheme-5",
         "padding-block-start": 0,
