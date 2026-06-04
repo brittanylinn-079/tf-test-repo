@@ -1,23 +1,53 @@
 {
   "sections": {
-    "hero_banner_main": {
-      "type": "hero-banner",
+    "hero_carousel": {
+      "type": "custom-hero-carousel",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/hero-mobile-197812838.png",
+            "blur_background": false,
+            "content_position": "space-between",
+            "heading": "SuperBeets®, the cardiovascular health original",
+            "heading_font": "heading",
+            "heading_size": 60,
+            "subheading": "Combines category-leading trust with clinically researched cardiovascular support.",
+            "text_color": "#BC0F0F",
+            "button_1_text": "Shop SUPERBEETS",
+            "button_1_url": "shopify://collections/all",
+            "button_1_bg": "#000000",
+            "button_1_text_color": "#FFFFFF",
+            "badge_image": "shopify://shop_images/screenshot-2026-04-07-at-11-03-03-1-mobile-197812847.png",
+            "show_nav_arrows": true
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/background-mobile-197812854.png",
+            "blur_background": true,
+            "content_position": "center",
+            "heading": "Cardiovascular health is everything health.",
+            "heading_font": "accent",
+            "heading_size": 42,
+            "subheading": "Inspired by Nobel-Prize winning science, born out of research from The University of Texas.",
+            "text_color": "#FFFFFF",
+            "button_1_text": "Explore the SCIENCE",
+            "button_1_url": "shopify://pages/science",
+            "button_1_bg": "#BC0F0F",
+            "button_1_text_color": "#FFFFFF",
+            "button_2_text": "HOW IT WORKS",
+            "button_2_url": "shopify://pages/how-it-works",
+            "button_2_style": "text",
+            "show_nav_arrows": false
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2"],
       "settings": {
-        "image": "shopify://shop_images/fair-harbor-hero.png",
-        "section_height": "80svh",
-        "toggle_overlay": true,
-        "overlay_color": "#00000040",
-        "overlay_style": "gradient",
-        "gradient_direction": "to top",
-        "heading": "Worn for the Journey,\nMade from the Tide",
-        "content_alignment": "center",
-        "button_1_label": "Shop Now",
-        "button_1_url": "shopify://collections/all",
-        "button_2_label": "Explore",
-        "button_2_url": "shopify://collections/all",
-        "color_scheme": "scheme-5",
-        "padding-block-start": 0,
-        "padding-block-end": 0
+        "padding-block-start": 4,
+        "padding-block-end": 12
       }
     },
     "product_list_fa6P9H": {
@@ -216,7 +246,7 @@
     }
   },
   "order": [
-    "hero_banner_main",
+    "hero_carousel",
     "product_list_fa6P9H"
   ]
 }
