@@ -1,5 +1,29 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
+    "plp-hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "section_height": "60svh",
+        "toggle_overlay": true,
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "heading": "Men's Clothing",
+        "content_alignment": "center",
+        "button_1_label": "Shop Now",
+        "color_scheme": "scheme-5",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "plp-collection-banner": {
       "type": "plp-collection-banner",
       "settings": {
@@ -241,6 +265,7 @@
     }
   },
   "order": [
+    "plp-hero-banner",
     "plp-collection-banner",
     "plp-category-slider",
     "main",
