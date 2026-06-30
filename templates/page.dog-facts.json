@@ -1,0 +1,91 @@
+{
+  "sections": {
+    "main": {
+      "type": "dog-facts",
+      "settings": {
+        "heading": "Dog Facts",
+        "section_width": "page-width",
+        "color_scheme": "scheme-1",
+        "padding-block-start": 40,
+        "padding-block-end": 80
+      },
+      "blocks": {
+        "fact_1": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "Dogs have a sense of smell that is 10,000 to 100,000 times more sensitive than humans, allowing them to detect scents we cannot even imagine."
+          }
+        },
+        "fact_2": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "A dog's nose print is unique, much like a human fingerprint. No two dogs have the same pattern of ridges and creases."
+          }
+        },
+        "fact_3": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "Dogs can understand up to 250 words and gestures, and some breeds can count up to five and perform simple mathematical calculations."
+          }
+        },
+        "fact_4": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "The Basenji is the only breed of dog that cannot bark. Instead, it produces a unique yodel-like sound known as a baroo."
+          }
+        },
+        "fact_5": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "Dogs have three eyelids — an upper lid, a lower lid, and a third lid called a nictitating membrane that helps keep the eye moist and protected."
+          }
+        },
+        "fact_6": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "A dog's normal body temperature ranges from 101 to 102.5 degrees Fahrenheit, which is slightly warmer than the average human body temperature."
+          }
+        },
+        "fact_7": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "Puppies are born completely deaf and blind. Their ear canals and eyes remain closed until they are about two weeks old."
+          }
+        },
+        "fact_8": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "Dogs curl up when they sleep to protect their vital organs — an instinct carried over from their wild ancestors who slept in the open."
+          }
+        },
+        "fact_9": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "The tallest dog ever recorded was Zeus, a Great Dane from Michigan, who stood 44 inches tall at the shoulder."
+          }
+        },
+        "fact_10": {
+          "type": "dog-fact",
+          "settings": {
+            "fact_text": "Dogs can smell diseases including certain cancers and diabetes. Some trained medical detection dogs can alert their owners to dangerous changes in blood sugar levels."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4",
+        "fact_5",
+        "fact_6",
+        "fact_7",
+        "fact_8",
+        "fact_9",
+        "fact_10"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
