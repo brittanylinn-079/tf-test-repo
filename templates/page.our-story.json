@@ -1,0 +1,470 @@
+{
+  "sections": {
+    "our_story_hero": {
+      "type": "hero-banner",
+      "settings": {
+        "image": null,
+        "section_height": "80svh",
+        "toggle_overlay": true,
+        "overlay_style": "gradient",
+        "gradient_direction": "to top",
+        "heading": "Our Story",
+        "content_alignment": "center",
+        "color_scheme": "scheme-8",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
+    "our_story_origin": {
+      "type": "section",
+      "blocks": {
+        "eyebrow": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Our Mission</p>",
+            "type_preset": "paragraph",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center"
+          }
+        },
+        "heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Nature’s Most Misunderstood Creature</h2>",
+            "type_preset": "h2",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center"
+          }
+        },
+        "body": {
+          "type": "text",
+          "settings": {
+            "text": "<p>From the twilight forests to urban skies, bats have shaped our world for millions of years — yet remain one of nature’s most misunderstood creatures. This is their story, and ours.</p>",
+            "type_preset": "paragraph",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": ["eyebrow", "heading", "body"],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "",
+        "color_scheme": "scheme-2",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_story_chapter_1": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Guardians of the Night</h3>",
+                "type_preset": "h3",
+                "width": "fit-content",
+                "max_width": "normal"
+              }
+            },
+            "body": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Bats are the silent protectors of our ecosystems — consuming billions of insects nightly, pollinating rare plants, and dispersing seeds across continents. Life as we know it depends on them.</p>",
+                "type_preset": "paragraph",
+                "width": "fit-content",
+                "max_width": "narrow"
+              }
+            },
+            "btn_learn": {
+              "type": "button",
+              "settings": {
+                "label": "Learn More",
+                "style_class": "link",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              }
+            }
+          },
+          "block_order": ["heading", "body", "btn_learn"]
+        }
+      },
+      "settings": {
+        "media_position": "left",
+        "media_width": "wide",
+        "media_height": "auto",
+        "section_width": "page-width",
+        "extend_media": false,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_story_quote": {
+      "type": "section",
+      "blocks": {
+        "quote_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>For every night sky that glitters, there is a bat to thank.</em></p>",
+            "type_preset": "h2",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center"
+          }
+        },
+        "attribution": {
+          "type": "text",
+          "settings": {
+            "text": "<p>— Bat Conservation Trust</p>",
+            "type_preset": "paragraph",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center"
+          }
+        }
+      },
+      "block_order": ["quote_text", "attribution"],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "",
+        "color_scheme": "scheme-5",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_story_chapter_2": {
+      "type": "media-with-content",
+      "blocks": {
+        "media": {
+          "type": "_media-without-appearance",
+          "static": true
+        },
+        "content": {
+          "type": "_content-without-appearance",
+          "static": true,
+          "settings": {
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center"
+          },
+          "blocks": {
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h3>Masters of Navigation</h3>",
+                "type_preset": "h3",
+                "width": "fit-content",
+                "max_width": "normal"
+              }
+            },
+            "body": {
+              "type": "text",
+              "settings": {
+                "text": "<p>With echolocation refined over 65 million years, bats navigate the dark with precision that continues to inspire modern sonar and medical ultrasound technology. Nature’s original engineers.</p>",
+                "type_preset": "paragraph",
+                "width": "fit-content",
+                "max_width": "narrow"
+              }
+            },
+            "btn_explore": {
+              "type": "button",
+              "settings": {
+                "label": "Explore",
+                "style_class": "link",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              }
+            }
+          },
+          "block_order": ["heading", "body", "btn_explore"]
+        }
+      },
+      "settings": {
+        "media_position": "right",
+        "media_width": "wide",
+        "media_height": "auto",
+        "section_width": "page-width",
+        "extend_media": false,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_story_pillars": {
+      "type": "section",
+      "blocks": {
+        "pillar_1": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "inherit_color_scheme": true
+          },
+          "blocks": {
+            "stat": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>1,400+</h2>",
+                "type_preset": "h2",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center"
+              }
+            },
+            "label": {
+              "type": "text",
+              "settings": {
+                "text": "<p>bat species live on Earth today</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center"
+              }
+            }
+          },
+          "block_order": ["stat", "label"]
+        },
+        "pillar_2": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "inherit_color_scheme": true
+          },
+          "blocks": {
+            "stat": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>70%</h2>",
+                "type_preset": "h2",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center"
+              }
+            },
+            "label": {
+              "type": "text",
+              "settings": {
+                "text": "<p>of bats eat insects, making them vital pest controllers</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center"
+              }
+            }
+          },
+          "block_order": ["stat", "label"]
+        },
+        "pillar_3": {
+          "type": "group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 8,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "inherit_color_scheme": true
+          },
+          "blocks": {
+            "stat": {
+              "type": "text",
+              "settings": {
+                "text": "<h2>75%</h2>",
+                "type_preset": "h2",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center"
+              }
+            },
+            "label": {
+              "type": "text",
+              "settings": {
+                "text": "<p>of plants rely on bats for pollination worldwide</p>",
+                "type_preset": "paragraph",
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "center"
+              }
+            }
+          },
+          "block_order": ["stat", "label"]
+        }
+      },
+      "block_order": ["pillar_1", "pillar_2", "pillar_3"],
+      "settings": {
+        "content_direction": "row",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-start",
+        "gap": 32,
+        "section_width": "page-width",
+        "section_height": "",
+        "color_scheme": "scheme-3",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    },
+    "our_story_cta": {
+      "type": "section",
+      "blocks": {
+        "cta_heading": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Join the Bat Conservation Story</h2>",
+            "type_preset": "h2",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center"
+          }
+        },
+        "cta_body": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every purchase supports bat conservation efforts worldwide. Together, we can protect nature’s most essential night workers.</p>",
+            "type_preset": "paragraph",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center"
+          }
+        },
+        "cta_buttons": {
+          "type": "group",
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "center",
+            "vertical_alignment": "center",
+            "gap": 16,
+            "width": "fit-content",
+            "height": "fit",
+            "inherit_color_scheme": true
+          },
+          "blocks": {
+            "btn_shop": {
+              "type": "button",
+              "settings": {
+                "label": "Shop Now",
+                "link": "shopify://collections/all",
+                "style_class": "button",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              }
+            },
+            "btn_learn": {
+              "type": "button",
+              "settings": {
+                "label": "Learn More",
+                "style_class": "link",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              }
+            }
+          },
+          "block_order": ["btn_shop", "btn_learn"]
+        }
+      },
+      "block_order": ["cta_heading", "cta_body", "cta_buttons"],
+      "settings": {
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "flex-start",
+        "vertical_alignment": "center",
+        "horizontal_alignment_flex_direction_column": "center",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 24,
+        "section_width": "page-width",
+        "section_height": "",
+        "color_scheme": "scheme-5",
+        "background_media": "none",
+        "video_position": "cover",
+        "background_image_position": "cover",
+        "border": "none",
+        "border_width": 1,
+        "border_opacity": 100,
+        "border_radius": 0,
+        "padding-block-start": 80,
+        "padding-block-end": 80
+      }
+    }
+  },
+  "order": [
+    "our_story_hero",
+    "our_story_origin",
+    "our_story_chapter_1",
+    "our_story_quote",
+    "our_story_chapter_2",
+    "our_story_pillars",
+    "our_story_cta"
+  ]
+}
