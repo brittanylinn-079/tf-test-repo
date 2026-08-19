@@ -3,7 +3,7 @@
     "hero_banner_main": {
       "type": "hero-banner",
       "settings": {
-        "image": "shopify://shop_images/pexels-polina-tankilevitch-3873209-1-desktop-homepage-3184122.jpg",
+        "image": "shopify://shop_images/bat-hero-banner.jpg",
         "section_height": "60svh",
         "toggle_overlay": true,
         "overlay_color": "#00000026",
@@ -14,6 +14,7 @@
         "content_position": "bottom",
         "content_alignment": "center",
         "button_1_label": "Shop Now",
+        "button_1_url": "/collections/all",
         "button_2_label": "Shop Now",
         "color_scheme": "scheme-8",
         "padding-block-start": 0,
