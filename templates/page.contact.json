@@ -8,6 +8,24 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "hero-banner": {
+      "type": "hero-banner",
+      "settings": {
+        "image": "shopify://shop_images/image-desktop-banner-290717104.png",
+        "mobile_image": "shopify://shop_images/488223314-4162144964070648-3784634604601335810-n-1-mobile-banner-290717950.png",
+        "heading": "Love is served, get up to 20% off",
+        "heading_size": "xlarge",
+        "subheading": "Find your Valentine something special and get it delivered right on time.",
+        "content_position": "center",
+        "content_alignment": "center",
+        "section_height": "60svh",
+        "toggle_overlay": false,
+        "button_1_label": "Shop Valentine's Day Gifts",
+        "color_scheme": "scheme-7",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "main": {
       "type": "main-page",
       "blocks": {
@@ -79,11 +97,61 @@
     "form": {
       "type": "section",
       "blocks": {
+        "heading_block": {
+          "type": "text",
+          "settings": {
+            "text": "<h2>Contact Us</h2>",
+            "width": "100%",
+            "max_width": "normal",
+            "alignment": "center",
+            "type_preset": "h2",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "intro_block": {
+          "type": "text",
+          "settings": {
+            "text": "<p>We'd love to hear from you. Fill out the form below and we'll get back to you as soon as possible.</p>",
+            "width": "100%",
+            "max_width": "narrow",
+            "alignment": "center",
+            "type_preset": "paragraph",
+            "font": "var(--font-primary--family)",
+            "font_size": "",
+            "line_height": "normal",
+            "letter_spacing": "normal",
+            "case": "none",
+            "wrap": "pretty",
+            "color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
         "contact_form_UwiCkQ": {
           "type": "contact-form",
           "settings": {
             "width": "custom",
-            "custom_width": 50,
+            "custom_width": 65,
             "width_mobile": "custom",
             "custom_width_mobile": 100,
             "inherit_color_scheme": true,
@@ -98,7 +166,7 @@
               "type": "contact-form-submit-button",
               "static": true,
               "settings": {
-                "label": "Submit",
+                "label": "Send Message",
                 "style_class": "button",
                 "width": "fit-content",
                 "custom_width": 100,
@@ -112,6 +180,8 @@
         }
       },
       "block_order": [
+        "heading_block",
+        "intro_block",
         "contact_form_UwiCkQ"
       ],
       "name": "t:names.contact_form",
@@ -145,6 +215,7 @@
     }
   },
   "order": [
+    "hero-banner",
     "main",
     "form"
   ]

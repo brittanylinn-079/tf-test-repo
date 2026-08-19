@@ -1765,8 +1765,7 @@
       {
         "type": "url",
         "id": "empty_cart_button_link",
-        "label": "t:settings.empty_cart_button_link",
-        "default": "/collections/all"
+        "label": "t:settings.empty_cart_button_link"
       },
       {
         "type": "header",
@@ -1819,6 +1818,48 @@
         "step": 1,
         "unit": "px",
         "default": 0
+      },
+      {
+        "type": "header",
+        "content": "Cart Progress Meter"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_progress_meter",
+        "label": "Show progress meter",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "cart_free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": 115
+      },
+      {
+        "type": "number",
+        "id": "cart_free_gift_threshold",
+        "label": "Free gift threshold",
+        "default": 150
+      },
+      {
+        "type": "header",
+        "content": "Cart Cross-Sell"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_cross_sell",
+        "label": "Show cross-sell",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "cart_cross_sell_collection",
+        "label": "You May Also Like collection"
+      },
+      {
+        "type": "collection",
+        "id": "cart_bundle_collection",
+        "label": "Bundle & Save collection"
       }
     ]
   },
